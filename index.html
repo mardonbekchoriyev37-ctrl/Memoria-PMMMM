@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So'z Ustasi Pro</title>
+    <style>
+        :root { --bg: #0f172a; --primary: #38bdf8; --green: #22c55e; --red: #ef4444; --gold: #f1c40f; }
+        body { 
+            background: var(--bg); color: white; font-family: sans-serif; 
+            margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* Bannerlar uchun joy */
+        .ad-banner { width: 100%; max-width: 400px; min-height: 50px; background: #1e293b; margin: 10px 0; text-align: center; font-size: 12px; color: #475569; overflow: hidden; }
+
+        .header-bar {
+            width: 100%; background: #1e293b; display: flex; 
+            justify-content: space-between; padding: 15px 20px;
+            box-sizing: border-box; border-bottom: 2px solid var(--primary);
+        }
+        .coin-display { color: var(--gold); font-weight: bold; }
+        .back-btn { cursor: pointer; color: var(--primary); font-weight: bold; }
+
+        .section { display: none; width: 100%; max-width: 400px; flex-direction: column; align-items: center; padding: 10px 20px; box-sizing: border-box; }
+        .active { display: flex; }
+
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 15px; width: 90%; margin-top: 30px; }
+        .menu-btn { padding: 18px; border-radius: 12px; border: none; font-size: 18px; font-weight: bold; cursor: pointer; color: white; }
+        .btn-play { background: var(--green); }
+        .btn-zona { background: var(--primary); }
+        .btn-coin { background: var(--gold); color: #000; }
+
+        .target-word { font-size: 32px; letter-spacing: 5px; margin: 20px 0; color: var(--primary); font-weight: bold; min-height: 40px; }
+        .letters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+        .letter-btn { aspect-ratio: 1/1; background: #1e293b; border: 2px solid var(--primary); color: white; border-radius: 10px; font-size: 22px; font-weight: bold; cursor: pointer; }
+        .letter-btn:disabled { opacity: 0.2; }
+
+        .ctrl-btns { margin-top: 20px; display: flex; gap: 10px; width: 100%; }
+        .check { background: var(--green); flex: 2; padding: 15px; border: none; border-radius: 10px; color: white; font-weight: bold; }
+        .clear { background: var(--red); flex: 1; padding: 15px; border: none; border-radius: 10px; color: white; font-weight: bold; }
+        
+        .hint-btn { width: 100%; background: #6366f1; padding: 12px; border: none; border-radius: 10px; color: white; font-weight: bold; margin-top: 15px; }
+
+        #word-list { width: 100%; list-style: none; padding: 0; }
+        #word-list li { background: #1e293b; margin: 5px 0; padding: 10px; border-radius: 8px; border-left: 5px solid var(--green); }
+    </style>
+</head>
+<body>
+
+    <div class="ad-banner">
+        <script async="async" data-cfasync="false" src="https://pl28899935.effectivegatecpm.com/db8824418283ab06b5f26bd259687d11/invoke.js"></script>
+        <div id="container-db8824418283ab06b5f26bd259687d11"></div>
+    </div>
+
+    <div class="header-bar">
+        <div class="back-btn" id="home-icon" onclick="showSection('menu')">🏠 MENU</div>
+        <div class="coin-display">🟡 <span id="coin-count">0</span></div>
+    </div>
+
+    <div id="menu-section" class="section active">
+        <h1>SO'Z USTASI</h1>
+        <div class="menu-grid">
+            <button class="menu-btn btn-play" onclick="showSection('play')">O'YINNI BOSHLASH</button>
+            <button class="menu-btn btn-zona" onclick="showSection('zona')">ZONA (YUTUQLAR)</button>
+            <button class="menu-btn btn-coin" onclick="watchAd()">REKLAMAGA TANGA (+10)</button>
+        </div>
+    </div>
+
+    <div id="play-section" class="section">
+        <div id="level-info">DARAJA: 1</div>
+        <div class="target-word" id="answer">____</div>
+        <div class="letters" id="letter-grid"></div>
+        
+        <div class="ctrl-btns">
+            <button class="clear" onclick="backspace()">←</button>
+            <button class="check" onclick="checkWord()">TEKSHIRISH</button>
+        </div>
+        
+        <button class="hint-btn" id="hint-btn-el" onclick="handleHint()">YORDAM (BEPUL)</button>
+    </div>
+
+    <div id="zona-section" class="section">
+        <h2>YUTILGAN SO'ZLAR</h2>
+        <ul id="word-list"></ul>
+    </div>
+
+    <div class="ad-banner">
+        <script src="https://pl28894036.effectivegatecpm.com/41/67/ae/4167aeff09763fb312f2539017fb429c.js"></script>
+    </div>
+
+    <script>
+        const words = ["SALOMATLIK", "YAXSHILIK", "QUVONCHLI", "TASHKILOT", "KELAJAK", "DARAXTLAR", "SAMARALI", "QIZIQARLI", "TAYYORGARLIK", "BOSHQARUV", "TOSHKENT", "SAMARQAND", "MEHRIBON", "OLTIN-KUZ", "MEHRIBON", "DILKASH", "BOSHQACHA", "KUTUBXONA", "DARSLIKLAR", "OYINCHOQ", "YURTDOSH", "TABASSUM",
+            "QADRDON", "MEHMONDOST", "ERKINLIK", "HURMATLI", "DONISHMAND", "SEVIMLI", "XIZMATKOR", "TINCHLIK", "FAROVON",
+            "GULLAR-OLAMI", "YOMGIRLI", "SHAMOLLI", "QORBORON", "ISSIQ-NON", "CHOYXONA", "BAYRAMONA", "DIQQATLI", "TEZKORLIK", "MUHIMLIK",
+            "BOZORLIK", "KOCHALAR", "MAHALLA", "XONADON", "NONUSHTA", "TUSHUNARLI", "YORQINLIK", "CHIROYLIK", "YANGILIK", "SHUKRONA",
+            "BAXTLI", "OMADLI", "ISHONCHLI", "YORDAMCHI", "BOSHQARUV", "MEHNATKASH", "ODOB-AXLOQ", "TAVSIYALAR", "XAYRIYA", "MUNOZARA",
+            "TASHRIF", "SOHILBOYI", "MAVZU", "ASAR", "QISSA", "HIKOYA", "SHERIYAT", "TARJIMA", "XABARDOR", "SHAROIT",
+            "IMKON", "MUVOFIQ", "QAROR", "TAHLIL", "NAZORAT", "QOSHIMCHA", "YUKLAMA", "SAVDO-SOTIQ", "KASB-HUNAR", "TARMOQ",
+            "ASOSIY", "MAQSADLI", "TARTIBLI", "JIDDIY", "SAMIYMIY", "BOSHQARUVCHI", "HAMKOR", "YETAKCHI", "MUTAXASSIS", "TASHABBUSKOR",
+            "XODIM", "QIZIQISH", "TASAVVUR", "MASLAHAT", "MUHABBAT", "DOGISTON", "SHIRINLIK", "MEVALAR", "SABZAVOT", "SAMOLYOT", "MANZIL",
+            "SHAHAR", "QISHLOQ", "TOGLI", "DARYOLI", "CHORRAXA", "PIYODA", "MUZEY", "TEATR", "KINOTEATR", "STADION",
+            "HAVASKOR", "SPORTCHI", "MURABBIY", "HAKAM", "GOLIB", "SHAXMAT", "CHARXPALAK", "QAYIQ", "BOSHQARMA", "KASALXONA",
+            "DOKTOR", "HAMSHIRA", "DORI-DARMON", "VITAMIN", "KIYIM-KECHAK", "POYABZAL", "PAYPOQ", "SHARF", "SHIM",
+            "KASB", "HUNAR", "ISHLAB-CHIQARISH", "TADBIRKOR", "BOZOR", "DUKON", "SAVDO", "PUL", "NARX-NAVO", "KREDIT",
+            "BYUDJET", "KARTA", "TOLOV", "BANK", "TELEFON", "INTERNET", "KOMPYUTER", "DASTUR", "MALUMOT", "SAHIFA",
+            "BLOGER", "VIDEO", "RASM", "MUZIKA", "QOSHIQ", "RAQS", "IJRO", "KONTSERT", "TOSHKENT", "SAMARQAND"];
+        
+        let currentLevel = parseInt(localStorage.getItem('userLevel')) || 0;
+        let coins = parseInt(localStorage.getItem('userCoins')) || 0;
+        let wonWords = JSON.parse(localStorage.getItem('wonWords')) || [];
+        let isFreeHintUsed = false; 
+
+        let target = "";
+        let currentGuess = "";
+        let usedIndices = [];
+
+        function showSection(name) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(name + '-section').classList.add('active');
+            if(name === 'zona') renderZona();
+            if(name === 'play') initLevel();
+            document.getElementById('home-icon').style.visibility = (name === 'menu') ? 'hidden' : 'visible';
+        }
+
+        function initLevel() {
+            target = words[currentLevel % words.length];
+            currentGuess = "";
+            usedIndices = [];
+            isFreeHintUsed = false;
+            updateHintButton();
+            document.getElementById('level-info').innerText = "DARAJA: " + (currentLevel + 1);
+            document.getElementById('coin-count').innerText = coins;
+            renderAnswer();
+            
+            const grid = document.getElementById('letter-grid');
+            grid.innerHTML = '';
+            let chars = target.split('').map((c, i) => ({char: c, id: i})).sort(() => Math.random() - 0.5);
+            
+            chars.forEach((obj) => {
+                const btn = document.createElement('button');
+                btn.className = 'letter-btn';
+                btn.innerText = obj.char;
+                btn.id = "btn-" + obj.id;
+                btn.onclick = () => {
+                    if (currentGuess.length < target.length) {
+                        currentGuess += obj.char;
+                        usedIndices.push(obj.id);
+                        btn.disabled = true;
+                        renderAnswer();
+                    }
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderAnswer() {
+            document.getElementById('answer').innerText = currentGuess + "_".repeat(target.length - currentGuess.length);
+        }
+
+        function backspace() {
+            if (currentGuess.length > 0) {
+                let lastId = usedIndices.pop();
+                let btn = document.getElementById("btn-" + lastId);
+                if(btn) btn.disabled = false;
+                currentGuess = currentGuess.slice(0, -1);
+                renderAnswer();
+            }
+        }
+
+        function updateHintButton() {
+            const btn = document.getElementById('hint-btn-el');
+            btn.innerText = isFreeHintUsed ? "YORDAM (10 TANGA)" : "YORDAM (BEPUL)";
+        }
+
+        function handleHint() {
+            if (!isFreeHintUsed) {
+                alert("Yordam: So'z '" + target[0] + "' harfi bilan boshlanadi.");
+                isFreeHintUsed = true;
+                updateHintButton();
+            } else {
+                if (coins >= 10) {
+                    coins -= 10;
+                    saveData();
+                    document.getElementById('coin-count').innerText = coins;
+                    alert("Yordam: So'zda '" + target[currentGuess.length || 1] + "' harfi bor.");
+                } else {
+                    alert("Tangalar yetarli emas! Reklama ko'ring.");
+                }
+            }
+        }
+
+        function watchAd() {
+            window.open("https://www.effectivegatecpm.com/p8ecg7x887?key=8ccaf4959afd5a0ad454c6ef3f251824", "_blank");
+            setTimeout(() => {
+                coins += 10;
+                saveData();
+                document.getElementById('coin-count').innerText = coins;
+                alert("10 tanga qo'shildi! 🟡");
+            }, 3000);
+        }
+
+        function checkWord() {
+            if (currentGuess === target) {
+                alert("To'g'ri! +5 tanga");
+                coins += 5;
+                if(!wonWords.includes(target)) wonWords.push(target);
+                currentLevel++;
+                saveData();
+                initLevel();
+            } else {
+                alert("Xato! Qayta terib ko'ring.");
+            }
+        }
+
+        function renderZona() {
+            const list = document.getElementById('word-list');
+            list.innerHTML = wonWords.length ? "" : "<li>Hali yutuqlar yo'q</li>";
+            wonWords.forEach((w, i) => list.innerHTML += `<li>${i+1}. ${w}</li>`);
+        }
+
+        function saveData() {
+            localStorage.setItem('userLevel', currentLevel);
+            localStorage.setItem('userCoins', coins);
+            localStorage.setItem('wonWords', JSON.stringify(wonWords));
+        }
+
+        document.getElementById('coin-count').innerText = coins;
+    </script>
+</body>
+</html>
